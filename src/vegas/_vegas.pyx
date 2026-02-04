@@ -41,7 +41,8 @@ cdef class AdaptiveMap:
 
     An :class:`AdaptiveMap` defines a multidimensional map ``y -> x(y)``
     from the unit hypercube, with ``0 <= y[d] <= 1``, to an arbitrary
-    hypercube in ``x`` space. Each direction is mapped independently
+    hypercube (or hyperrectangle) in ``x`` space. Each direction is 
+    mapped independently
     with a Jacobian that is tunable (i.e., "adaptive").
 
     The map is specified by a grid in ``x``-space that, by definition,
@@ -948,8 +949,8 @@ cdef class Integrator(object):
             to minimize fluctuations away from the optimal grid.
             The default value is 0.5.
         beta (float): Damping parameter controlling the redistribution
-            of integrand evaluations across hypercubes in the
-            stratified sampling of the integral (over transformed
+            of integrand evaluations across hypercubes (or hyperectangles)
+            in the stratified sampling of the integral (over transformed
             variables). Smaller values limit the amount of
             redistribution. The theoretically optimal value is 1;
             setting ``beta=0`` prevents any redistribution of
@@ -957,11 +958,11 @@ cdef class Integrator(object):
         neval_frac (float): Approximate fraction of function evaluations
             used for adaptive stratified sampling. |vegas| 
             distributes ``(1-neval_frac)*neval``  integrand evaluations 
-            uniformly over all hypercubes, with at  least 2 evaluations 
-            per hypercube. The remaining ``neval_frac*neval`` 
-            evaluations are concentrated in hypercubes where the errors 
-            are largest. Increasing ``neval_frac`` makes more integrand 
-            evaluations available for adaptive stratified 
+            uniformly over all hypercubes (or hyperrectangles), 
+            with at  least 2 evaluations per hypercube. The 
+            remaining ``neval_frac*neval`` evaluations are concentrated in 
+            hypercubes where the errors are largest. Increasing ``neval_frac`` 
+            makes more integrand evaluations available for adaptive stratified 
             sampling, but reduces the number of hypercubes, which limits
             the algorithm's ability to adapt. Ignored when ``beta=0``. 
             Default is ``neval_frac=0.75``. 
@@ -1033,8 +1034,8 @@ cdef class Integrator(object):
             ``neval``. The last batch is usually smaller than this limit, 
             as it is limited by ``neval``.
         max_neval_hcube (positive int): Maximum number of integrand
-            evaluations per hypercube in the stratification. The default
-            value is 50,000. Larger values might allow for more adaptation
+            evaluations per hypercube (or hyperrectangle) in the stratification. 
+            The default value is 50,000. Larger values might allow for more adaptation
             (when ``beta>0``), but also allow for more over-shoot when 
             adapting to sharp peaks. Larger values also can result in 
             large internal work arrasy.
@@ -1615,8 +1616,8 @@ cdef class Integrator(object):
         in an array ``wgt[i]``.
 
         Optionally the integrator will also return the indices of
-        the hypercubes containing the integration points and/or the |y|-space
-        coordinates of those points::
+        the hypercubes (or hyperrectangles) containing the integration 
+        points and/or the |y|-space coordinates of those points::
 
             integ.random_batch()  yields  x, wgt
 
@@ -1776,9 +1777,9 @@ cdef class Integrator(object):
         points from |vegas|, and their corresponding weights in an
         integral. Each point ``x[d]`` is accompanied by the weight
         assigned to that point by |vegas| when estimating an integral.
-        Optionally it will also return the index of the hypercube
-        containing the integration point and/or the |y|-space
-        coordinates::
+        Optionally it will also return the index of the hypercube 
+        (or hyperrectangle) containing the integration point 
+        and/or the |y|-space coordinates::
 
             integ.random()  yields  x, wgt
 

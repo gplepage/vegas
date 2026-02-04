@@ -270,7 +270,7 @@ lie along diagonals of the integration volume. To address such problems,
 the new version of <a class="reference internal" href="vegas.html#module-vegas" title="vegas: Adaptive multidimensional Monte Carlo integration"><code class="xref py py-mod docutils literal notranslate"><span class="pre">vegas</span></code></a> introduces a second adaptive strategy,
 based upon another standard Monte Carlo technique called “stratified
 sampling.” <a class="reference internal" href="vegas.html#module-vegas" title="vegas: Adaptive multidimensional Monte Carlo integration"><code class="xref py py-mod docutils literal notranslate"><span class="pre">vegas</span></code></a> divides the <img class="math" src="_images/math/5101b23d84df9f1b1909aa85562c13859f2381ce.svg" alt="D"/>-dimensional
-<img class="math" src="_images/math/34eaf7fd9e361d7d2fba3b44fa786f7ea4061ba7.svg" alt="y"/>-space volume into <img class="math" src="_images/math/13ab1dbd219b25aa56fbe6da00a6a29d7ca123a8.svg" alt="(M_\mathrm{st}+1)^{D_0} M_\mathrm{st}^{D-D_0}"/> hypercubes using
+<img class="math" src="_images/math/34eaf7fd9e361d7d2fba3b44fa786f7ea4061ba7.svg" alt="y"/>-space volume into <img class="math" src="_images/math/13ab1dbd219b25aa56fbe6da00a6a29d7ca123a8.svg" alt="(M_\mathrm{st}+1)^{D_0} M_\mathrm{st}^{D-D_0}"/> hypercubes (or hyperrectangles) using
 a uniform <img class="math" src="_images/math/34eaf7fd9e361d7d2fba3b44fa786f7ea4061ba7.svg" alt="y"/>-space grid with <img class="math" src="_images/math/73d8c1ea5fd68b2fb5ced2dcbe4d7fa7560543c8.svg" alt="M_\mathrm{st}"/> or <img class="math" src="_images/math/4c86252f32d131a8f44f26758116800882fcdd96.svg" alt="M_\mathrm{st}+1"/> strata on each
 axis. It estimates
 the integral by doing a separate Monte Carlo integration in each of

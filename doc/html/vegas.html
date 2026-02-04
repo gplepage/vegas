@@ -198,8 +198,8 @@ are also sometimes useful after the grid has adapted,
 to minimize fluctuations away from the optimal grid.
 The default value is 0.5.</p></li>
 <li><p><strong>beta</strong> (<em>float</em>) – Damping parameter controlling the redistribution
-of integrand evaluations across hypercubes in the
-stratified sampling of the integral (over transformed
+of integrand evaluations across hypercubes (or hyperectangles)
+in the stratified sampling of the integral (over transformed
 variables). Smaller values limit the amount of
 redistribution. The theoretically optimal value is 1;
 setting <code class="docutils literal notranslate"><span class="pre">beta=0</span></code> prevents any redistribution of
@@ -207,11 +207,11 @@ evaluations. The default value is 0.75.</p></li>
 <li><p><strong>neval_frac</strong> (<em>float</em>) – Approximate fraction of function evaluations
 used for adaptive stratified sampling. <a class="reference internal" href="#module-vegas" title="vegas: Adaptive multidimensional Monte Carlo integration"><code class="xref py py-mod docutils literal notranslate"><span class="pre">vegas</span></code></a>
 distributes <code class="docutils literal notranslate"><span class="pre">(1-neval_frac)*neval</span></code>  integrand evaluations
-uniformly over all hypercubes, with at  least 2 evaluations
-per hypercube. The remaining <code class="docutils literal notranslate"><span class="pre">neval_frac*neval</span></code>
-evaluations are concentrated in hypercubes where the errors
-are largest. Increasing <code class="docutils literal notranslate"><span class="pre">neval_frac</span></code> makes more integrand
-evaluations available for adaptive stratified
+uniformly over all hypercubes (or hyperrectangles),
+with at  least 2 evaluations per hypercube. The
+remaining <code class="docutils literal notranslate"><span class="pre">neval_frac*neval</span></code> evaluations are concentrated in
+hypercubes where the errors are largest. Increasing <code class="docutils literal notranslate"><span class="pre">neval_frac</span></code>
+makes more integrand evaluations available for adaptive stratified
 sampling, but reduces the number of hypercubes, which limits
 the algorithm’s ability to adapt. Ignored when <code class="docutils literal notranslate"><span class="pre">beta=0</span></code>.
 Default is <code class="docutils literal notranslate"><span class="pre">neval_frac=0.75</span></code>.</p></li>
@@ -283,8 +283,8 @@ than the lesser of <code class="docutils literal notranslate"><span class="pre">
 <code class="docutils literal notranslate"><span class="pre">neval</span></code>. The last batch is usually smaller than this limit,
 as it is limited by <code class="docutils literal notranslate"><span class="pre">neval</span></code>.</p></li>
 <li><p><strong>max_neval_hcube</strong> (<em>positive int</em>) – Maximum number of integrand
-evaluations per hypercube in the stratification. The default
-value is 50,000. Larger values might allow for more adaptation
+evaluations per hypercube (or hyperrectangle) in the stratification.
+The default value is 50,000. Larger values might allow for more adaptation
 (when <code class="docutils literal notranslate"><span class="pre">beta&gt;0</span></code>), but also allow for more over-shoot when
 adapting to sharp peaks. Larger values also can result in
 large internal work arrasy.</p></li>
@@ -517,8 +517,8 @@ points from <a class="reference internal" href="#module-vegas" title="vegas: Ada
 integral. Each point <code class="docutils literal notranslate"><span class="pre">x[d]</span></code> is accompanied by the weight
 assigned to that point by <a class="reference internal" href="#module-vegas" title="vegas: Adaptive multidimensional Monte Carlo integration"><code class="xref py py-mod docutils literal notranslate"><span class="pre">vegas</span></code></a> when estimating an integral.
 Optionally it will also return the index of the hypercube
-containing the integration point and/or the y-space
-coordinates:</p>
+(or hyperrectangle) containing the integration point
+and/or the y-space coordinates:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">integ</span><span class="o">.</span><span class="n">random</span><span class="p">()</span>  <span class="n">yields</span>  <span class="n">x</span><span class="p">,</span> <span class="n">wgt</span>
 
 <span class="n">integ</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">yield_hcube</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="n">yields</span> <span class="n">x</span><span class="p">,</span> <span class="n">wgt</span><span class="p">,</span> <span class="n">hcube</span>
@@ -544,8 +544,8 @@ and <code class="docutils literal notranslate"><span class="pre">d=0...</span></
 weights assigned by <a class="reference internal" href="#module-vegas" title="vegas: Adaptive multidimensional Monte Carlo integration"><code class="xref py py-mod docutils literal notranslate"><span class="pre">vegas</span></code></a> to each point are provided
 in an array <code class="docutils literal notranslate"><span class="pre">wgt[i]</span></code>.</p>
 <p>Optionally the integrator will also return the indices of
-the hypercubes containing the integration points and/or the y-space
-coordinates of those points:</p>
+the hypercubes (or hyperrectangles) containing the integration
+points and/or the y-space coordinates of those points:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">integ</span><span class="o">.</span><span class="n">random_batch</span><span class="p">()</span>  <span class="n">yields</span>  <span class="n">x</span><span class="p">,</span> <span class="n">wgt</span>
 
 <span class="n">integ</span><span class="o">.</span><span class="n">random_batch</span><span class="p">(</span><span class="n">yield_hcube</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="n">yields</span> <span class="n">x</span><span class="p">,</span> <span class="n">wgt</span><span class="p">,</span> <span class="n">hcube</span>
@@ -680,7 +680,8 @@ fashion, for use in subsequent iterations of the algorithm.</p>
 <dd><p>Adaptive map <code class="docutils literal notranslate"><span class="pre">y-&gt;x(y)</span></code> for multidimensional <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p>
 <p>An <a class="reference internal" href="#vegas.AdaptiveMap" title="vegas.AdaptiveMap"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdaptiveMap</span></code></a> defines a multidimensional map <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">-&gt;</span> <span class="pre">x(y)</span></code>
 from the unit hypercube, with <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;=</span> <span class="pre">y[d]</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code>, to an arbitrary
-hypercube in <code class="docutils literal notranslate"><span class="pre">x</span></code> space. Each direction is mapped independently
+hypercube (or hyperrectangle) in <code class="docutils literal notranslate"><span class="pre">x</span></code> space. Each direction is
+mapped independently
 with a Jacobian that is tunable (i.e., “adaptive”).</p>
 <p>The map is specified by a grid in <code class="docutils literal notranslate"><span class="pre">x</span></code>-space that, by definition,
 maps into a uniformly spaced grid in <code class="docutils literal notranslate"><span class="pre">y</span></code>-space. The nodes of
@@ -1567,7 +1568,8 @@ which in this case looks like</p>
 initially, with at most 2 in any given direction. The weights for
 the first three directions are much larger than for the remaining
 directions, and so all of the strata for the new integrator are
-concentrated in those directions. The total number of hypercubes created by
+concentrated in those directions. The total number of hypercubes (actually
+hyperrectangles) created by
 the new stratification (32,422) is approximately the same
 as for the original stratification (32,768). The ‘AFTER’ integrals
 of <code class="docutils literal notranslate"><span class="pre">f(x)</span></code>, with the new statification, are a bit more than

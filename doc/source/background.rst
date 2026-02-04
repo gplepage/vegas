@@ -302,7 +302,7 @@ lie along diagonals of the integration volume. To address such problems,
 the new version of |vegas| introduces a second adaptive strategy,
 based upon another standard Monte Carlo technique called "stratified
 sampling." |vegas| divides the |d|-dimensional
-|y|-space volume into |Msd| hypercubes using
+|y|-space volume into |Msd| hypercubes (or hyperrectangles) using
 a uniform |y|-space grid with |Ms| or |Msplus| strata on each
 axis. It estimates
 the integral by doing a separate Monte Carlo integration in each of

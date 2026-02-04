@@ -1537,7 +1537,8 @@ def restratify(
     initially, with at most 2 in any given direction. The weights for 
     the first three directions are much larger than for the remaining 
     directions, and so all of the strata for the new integrator are 
-    concentrated in those directions. The total number of hypercubes created by 
+    concentrated in those directions. The total number of hypercubes (actually
+    hyperrectangles) created by 
     the new stratification (32,422) is approximately the same 
     as for the original stratification (32,768). The 'AFTER' integrals
     of ``f(x)``, with the new statification, are a bit more than 
