@@ -66,8 +66,8 @@ new algorithm is described in G. P. Lepage, arXiv_2009.05112_
 There is also a third adaptive strategy, adaptive re-stratification, that can 
 be useful in very high dimensions. See :func:`vegas.restratify`.
 
-This module is written in Cython, so it is almost as fast as compiled Fortran or
-C, particularly when the integrand is also coded in Cython (or some other
+Much of this module is written in Cython, so it is almost as fast as compiled 
+Fortran or C, particularly when the integrand is also coded in Cython (or some other
 compiled language), as discussed below.
 
 The following sections describe how to use |vegas|. Almost every
