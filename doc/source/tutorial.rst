@@ -66,22 +66,14 @@ new algorithm is described in G. P. Lepage, arXiv_2009.05112_
 There is also a third adaptive strategy, adaptive re-stratification, that can 
 be useful in very high dimensions. See :func:`vegas.restratify`.
 
-This module is written in Cython, so it is almost as fast as compiled Fortran or
-C, particularly when the integrand is also coded in Cython (or some other
+Much of this module is written in Cython, so it is almost as fast as compiled 
+Fortran or C, particularly when the integrand is also coded in Cython (or some other
 compiled language), as discussed below.
 
 The following sections describe how to use |vegas|. Almost every
 example shown is a complete code, which can be copied into a file
 and run with Python. It is worthwhile playing with the parameters to see how
 things change.
-
-*About Printing:* The examples in this tutorial use the print function as it is
-used in Python 3. Drop the outermost parenthesis in each print statement if
-using Python 2, or add ::
-
-    from __future__ import print_function
-
-at the start of your file.
 
 
 .. _basic_integrals:

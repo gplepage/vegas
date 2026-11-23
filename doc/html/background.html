@@ -3,14 +3,14 @@
 <html lang="en" data-content_root="./">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>How vegas Works &#8212; vegas 6.4.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=4848ba22" />
-    <link rel="stylesheet" type="text/css" href="_static/pyramid.css?v=310c80ee" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=0c472235" />
+    <link rel="stylesheet" type="text/css" href="_static/pyramid.css?v=424f8d56" />
     <script src="_static/documentation_options.js?v=aac92a15"></script>
-    <script src="_static/doctools.js?v=9a2dae69"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Case Study: Bayesian Curve Fitting" href="outliers.html" />
@@ -23,7 +23,7 @@
 
   </head><body>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -189,8 +189,10 @@ are made smaller in regions where the
 projection of the integral onto that axis is larger. For example,
 the optimal grid for the four-dimensional Gaussian integral
 in the section on <a class="reference internal" href="tutorial.html#basic-integrals"><span class="std std-ref">Basic Integrals</span></a> looks like:</p>
-<a class="reference internal image-reference" href="_images/eg1a-plt1.png"><img alt="_images/eg1a-plt1.png" src="_images/eg1a-plt1.png" style="width: 80%;" /></a>
-<a class="reference internal image-reference" href="_images/eg1a-plt2.png"><img alt="_images/eg1a-plt2.png" src="_images/eg1a-plt2.png" style="width: 80%;" /></a>
+<a class="reference internal image-reference" href="_images/eg1a-plt1.png"><img alt="_images/eg1a-plt1.png" src="_images/eg1a-plt1.png" style="width: 80%;" />
+</a>
+<a class="reference internal image-reference" href="_images/eg1a-plt2.png"><img alt="_images/eg1a-plt2.png" src="_images/eg1a-plt2.png" style="width: 80%;" />
+</a>
 <p>These grids transform into uniformly-spaced grids in <img class="math" src="_images/math/34eaf7fd9e361d7d2fba3b44fa786f7ea4061ba7.svg" alt="y"/> space.
 Consequently a uniform, <img class="math" src="_images/math/34eaf7fd9e361d7d2fba3b44fa786f7ea4061ba7.svg" alt="y"/>-space Monte Carlo places the same
 number of integrand evaluations, on average, in every rectangle
@@ -216,10 +218,10 @@ on each axis, but that is too many to display at low resolution.)</p>
 <p>A limitation of <a class="reference internal" href="vegas.html#module-vegas" title="vegas: Adaptive multidimensional Monte Carlo integration"><code class="xref py py-mod docutils literal notranslate"><span class="pre">vegas</span></code></a>’s remapping strategy becomes obvious if we look
 at the grid for the following integral, which has two Gaussians
 arranged along the diagonal of the hypercube:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">vegas</span>
-<span class="kn">import</span> <span class="nn">math</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vegas</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 
-<span class="k">def</span> <span class="nf">f2</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">f2</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
     <span class="n">dx2</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
         <span class="n">dx2</span> <span class="o">+=</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="o">/</span><span class="mf">3.</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
@@ -241,7 +243,8 @@ arranged along the diagonal of the hypercube:</p>
 </div>
 <p>This code gives the following grid, now showing 70 nodes
 in each direction:</p>
-<a class="reference internal image-reference" href="_images/eg1h-plt1.png"><img alt="_images/eg1h-plt1.png" src="_images/eg1h-plt1.png" style="width: 80%;" /></a>
+<a class="reference internal image-reference" href="_images/eg1h-plt1.png"><img alt="_images/eg1h-plt1.png" src="_images/eg1h-plt1.png" style="width: 80%;" />
+</a>
 <p>The grid shows that <a class="reference internal" href="vegas.html#module-vegas" title="vegas: Adaptive multidimensional Monte Carlo integration"><code class="xref py py-mod docutils literal notranslate"><span class="pre">vegas</span></code></a> is concentrating on the regions
 around <code class="docutils literal notranslate"><span class="pre">x=[0.33,</span> <span class="pre">0.33,</span> <span class="pre">0.33,</span> <span class="pre">0.33]</span></code> and
 <code class="docutils literal notranslate"><span class="pre">x=[0.67,</span> <span class="pre">0.67,</span> <span class="pre">0.67,</span> <span class="pre">0.67]</span></code>, where the peaks are.
@@ -315,7 +318,7 @@ integrals.</p>
 strata more or less evenly across different dimensions, with <img class="math" src="_images/math/73d8c1ea5fd68b2fb5ced2dcbe4d7fa7560543c8.svg" alt="M_\mathrm{st}"/>
 or <img class="math" src="_images/math/4c86252f32d131a8f44f26758116800882fcdd96.svg" alt="M_\mathrm{st}+1"/> strata
 along each direction. Some integrals, however, are much more challenging
-is certain directions than in others. In such cases one might want
+in certain directions than in others. In such cases one might want
 to concentrate strata in the difficult directions. Often, however,
 it is hard to decide which are the difficult directions.</p>
 <p><a class="reference internal" href="vegas.html#vegas.restratify" title="vegas.restratify"><code class="xref py py-func docutils literal notranslate"><span class="pre">vegas.restratify()</span></code></a> quantifies the difficulty in direction
@@ -345,7 +348,7 @@ where it reduces errors by an order of magnitude or more.</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="index.html">Table of Contents</a></h3>
@@ -391,7 +394,7 @@ where it reduces errors by an order of magnitude or more.</p>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -412,7 +415,7 @@ where it reduces errors by an order of magnitude or more.</p>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2013-2023, G. P. Lepage.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
     </div>
   </body>
 </html>

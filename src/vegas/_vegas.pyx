@@ -256,11 +256,11 @@ cdef class AdaptiveMap:
         else:
             y = numpy.asarray(y, float)
         y_shape = y.shape
-        y.shape = -1, y.shape[-1]
+        y = y.reshape((-1, y.shape[-1]))
         x = 0 * y
         jac = numpy.empty(y.shape[0], float)
         self.map(y, x, jac)
-        x.shape = y_shape
+        x = x.reshape(y_shape)
         return x
 
     def jac1d(self, y):
@@ -278,7 +278,7 @@ cdef class AdaptiveMap:
         cdef double[:,::1] jac
         y = numpy.asarray(y)
         y_shape = y.shape 
-        y.shape = -1, y.shape[-1]
+        y = y.reshape((-1, y.shape[-1]))
         ny = y.shape[0]
         jac = numpy.empty(y.shape, float)
         for i in range(ny):
@@ -292,7 +292,7 @@ cdef class AdaptiveMap:
                 else:
                     jac[i, d] = self.inc[d, ninc - 1] * ninc
         ans = numpy.asarray(jac)
-        ans.shape = y.shape 
+        ans = ans.reshape(y.shape)
         return ans
 
     def jac(self, y):
@@ -736,7 +736,7 @@ cdef class AdaptiveMap:
             x (array): ``x[:, d]`` are the components of the sample points 
                 in direction ``d=0,1...self.dim-1``.
             f (callable or array): Function ``f(x)`` to be adapted to. If 
-                ``f`` is an array, it is assumes to contain values ``f[i]``
+                ``f`` is an array, it is assumed to contain values ``f[i]``
                 corresponding to the function evaluated at points ``x[i]``.
             nitn (int): Number of iterations to use in adaptation. Default
                 is ``nitn=5``.
@@ -1674,6 +1674,7 @@ cdef class Integrator(object):
         cdef double[:, ::1] x
         cdef double[::1] jac
         cdef bint adaptive_strat = (self.beta > 0 and nhcube > 1 and not self.adapt_to_errors)
+        cdef object answer
         ran_array_generator = (
             gvar.RNG.random 
             if self.ran_array_generator is None else
@@ -1858,9 +1859,9 @@ cdef class Integrator(object):
             if self.xsample.shape != ():
                 if mode == 'rbatch':
                     samples = samples.T 
-                    samples.shape = self.xsample.shape + (-1,)
+                    samples = samples.reshape(self.xsample.shape + (-1,))
                 else:
-                    samples.shape = (-1,) + self.xsample.shape
+                    samples = samples.reshape((-1,) + self.xsample.shape)
         return wgts, samples
 
 

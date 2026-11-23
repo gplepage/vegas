@@ -75,14 +75,6 @@ example shown is a complete code, which can be copied into a file
 and run with Python. It is worthwhile playing with the parameters to see how
 things change.
 
-*About Printing:* The examples in this tutorial use the print function as it is
-used in Python 3. Drop the outermost parenthesis in each print statement if
-using Python 2, or add ::
-
-    from __future__ import print_function
-
-at the start of your file.
-
 
 .. _basic_integrals:
 

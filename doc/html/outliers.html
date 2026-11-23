@@ -3,14 +3,14 @@
 <html lang="en" data-content_root="./">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Case Study: Bayesian Curve Fitting &#8212; vegas 6.4.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=4848ba22" />
-    <link rel="stylesheet" type="text/css" href="_static/pyramid.css?v=310c80ee" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=0c472235" />
+    <link rel="stylesheet" type="text/css" href="_static/pyramid.css?v=424f8d56" />
     <script src="_static/documentation_options.js?v=aac92a15"></script>
-    <script src="_static/doctools.js?v=9a2dae69"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="vegas Module" href="vegas.html" />
@@ -23,7 +23,7 @@
 
   </head><body>
 
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -63,7 +63,8 @@ It is also discussed in the documentation for the <code class="xref py py-mod do
 <section id="the-problem">
 <h2>The Problem<a class="headerlink" href="#the-problem" title="Link to this heading">¶</a></h2>
 <p>We want to extrapolate the <code class="docutils literal notranslate"><span class="pre">y</span></code> values in the following figure to <code class="docutils literal notranslate"><span class="pre">x=0</span></code>:</p>
-<a class="reference internal image-reference" href="_images/outliers1.png"><img alt="_images/outliers1.png" src="_images/outliers1.png" style="width: 60%;" /></a>
+<a class="reference internal image-reference" href="_images/outliers1.png"><img alt="_images/outliers1.png" src="_images/outliers1.png" style="width: 60%;" />
+</a>
 <p>A linear least-squares fit to the data (dotted line) is unconvincing; in particular,
 the extrapolated value at <code class="docutils literal notranslate"><span class="pre">x=0</span></code> is larger than one while most of the data
 near <code class="docutils literal notranslate"><span class="pre">x=0</span></code> suggest an intercept less than 0.5. The problem, of course, is
@@ -88,11 +89,11 @@ with the <img class="math" src="_images/math/da0757e67a0ca0064256b1eba7527e9a66e
 The relative weights assigned to
 these two terms are <img class="math" src="_images/math/2a8befcd5c95df0b044dfc9da68bf6437812912b.svg" alt="1-w"/> and <img class="math" src="_images/math/63f3ea5f62558e304f951e3b315c4b49f2a236b5.svg" alt="w"/>, respectively.</p>
 <p>The following code does a Bayesian fit with this modified PDF:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">import</span> <span class="nn">gvar</span> <span class="k">as</span> <span class="nn">gv</span>
-<span class="kn">import</span> <span class="nn">vegas</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">gvar</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vegas</span>
 
-<span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
     <span class="c1"># 1) create data</span>
     <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
         <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span>
@@ -119,7 +120,7 @@ these two terms are <img class="math" src="_images/math/2a8befcd5c95df0b044dfc9d
 
     <span class="c1"># 4) evaluate statistics for g(p)</span>
     <span class="nd">@vegas</span><span class="o">.</span><span class="n">rbatchintegrand</span>
-    <span class="k">def</span> <span class="nf">g</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">g</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;c&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">]}</span>
     <span class="n">results</span> <span class="o">=</span> <span class="n">expval</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">nitn</span><span class="o">=</span><span class="n">nitn</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
@@ -137,11 +138,11 @@ these two terms are <img class="math" src="_images/math/2a8befcd5c95df0b044dfc9d
     <span class="c1"># Bayes Factor</span>
     <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">  logBF =&#39;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">pdfnorm</span><span class="p">))</span>
 
-<span class="k">def</span> <span class="nf">fitfcn</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fitfcn</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
     <span class="n">c</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">&#39;c&#39;</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span>
 
-<span class="k">def</span> <span class="nf">make_prior</span><span class="p">(</span><span class="n">w_shape</span><span class="o">=</span><span class="p">()):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_prior</span><span class="p">(</span><span class="n">w_shape</span><span class="o">=</span><span class="p">()):</span>
     <span class="n">prior</span> <span class="o">=</span> <span class="n">gv</span><span class="o">.</span><span class="n">BufferDict</span><span class="p">()</span>
     <span class="n">prior</span><span class="p">[</span><span class="s1">&#39;c&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">gv</span><span class="o">.</span><span class="n">gvar</span><span class="p">([</span><span class="s1">&#39;0(5)&#39;</span><span class="p">,</span> <span class="s1">&#39;0(5)&#39;</span><span class="p">])</span>
     <span class="c1"># uniform distributions for w and b</span>
@@ -150,9 +151,9 @@ these two terms are <img class="math" src="_images/math/2a8befcd5c95df0b044dfc9d
     <span class="k">return</span> <span class="n">prior</span>
 
 <span class="nd">@vegas</span><span class="o">.</span><span class="n">rbatchintegrand</span>
-<span class="k">class</span> <span class="nc">ModifiedPDF</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ModifiedPDF</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot; Modified PDF to account for measurement failure. &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">fitfcn</span><span class="p">,</span> <span class="n">prior</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">fitfcn</span><span class="p">,</span> <span class="n">prior</span><span class="p">):</span>
         <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">data</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">fitfcn</span> <span class="o">=</span> <span class="n">fitfcn</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">prior_pdf</span> <span class="o">=</span> <span class="n">gv</span><span class="o">.</span><span class="n">PDF</span><span class="p">(</span><span class="n">prior</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;rbatch&#39;</span><span class="p">)</span>
@@ -161,7 +162,7 @@ these two terms are <img class="math" src="_images/math/2a8befcd5c95df0b044dfc9d
         <span class="bp">self</span><span class="o">.</span><span class="n">ymean</span> <span class="o">=</span> <span class="n">gv</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">y</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">yvar</span> <span class="o">=</span> <span class="n">gv</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">y</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span>
 
-    <span class="k">def</span> <span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
         <span class="n">w</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">&#39;w&#39;</span><span class="p">]</span>
         <span class="n">b</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">]</span>
 
@@ -278,7 +279,8 @@ least-squares fit. In particular the
 intercept is 0.29(14) which
 is much more plausible than the least-squares result (compare the dashed line in red
 with the dotted line):</p>
-<a class="reference internal image-reference" href="_images/outliers2.png"><img alt="_images/outliers2.png" src="_images/outliers2.png" style="width: 60%;" /></a>
+<a class="reference internal image-reference" href="_images/outliers2.png"><img alt="_images/outliers2.png" src="_images/outliers2.png" style="width: 60%;" />
+</a>
 <p>The analysis also gives us an estimate for the failure rate <code class="docutils literal notranslate"><span class="pre">w=0.27(12)</span></code>
 of our devices — they fail about a quarter of the time — and
 shows that the <code class="docutils literal notranslate"><span class="pre">y</span></code> errors are <code class="docutils literal notranslate"><span class="pre">b=10.6(3.7)</span></code> times larger when
@@ -292,10 +294,10 @@ contour plots of the distributions. The following  code uses
 the <code class="xref py py-mod docutils literal notranslate"><span class="pre">corner</span></code> Python module to make the plots (requires the
 the <code class="xref py py-mod docutils literal notranslate"><span class="pre">corner</span></code> and <code class="xref py py-mod docutils literal notranslate"><span class="pre">arviz</span></code> Python  modules, which are not included
 in <a class="reference internal" href="vegas.html#module-vegas" title="vegas: Adaptive multidimensional Monte Carlo integration"><code class="xref py py-mod docutils literal notranslate"><span class="pre">vegas</span></code></a>):</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">corner</span>
-<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">corner</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
-<span class="k">def</span> <span class="nf">make_cornerplots</span><span class="p">(</span><span class="n">expval</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_cornerplots</span><span class="p">(</span><span class="n">expval</span><span class="p">):</span>
     <span class="c1"># sample the distribution and repack with the variables we want to analyze</span>
     <span class="n">wgts</span><span class="p">,</span> <span class="n">all_samples</span> <span class="o">=</span> <span class="n">expval</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">nbatch</span><span class="o">=</span><span class="mi">50_000</span><span class="p">)</span>
     <span class="n">samples</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
@@ -320,7 +322,8 @@ are the corresponding samples for parameters <code class="docutils literal notra
 corresponding weight for this sample is <code class="docutils literal notranslate"><span class="pre">wgts[i]</span></code>.</p>
 <p>The output shows histograms of the probability density for each parameter, and contour
 plots for each pair of parameters:</p>
-<a class="reference internal image-reference" href="_images/outliers3.png"><img alt="_images/outliers3.png" src="_images/outliers3.png" style="width: 90%;" /></a>
+<a class="reference internal image-reference" href="_images/outliers3.png"><img alt="_images/outliers3.png" src="_images/outliers3.png" style="width: 90%;" />
+</a>
 <p>From the plots, parameters <code class="docutils literal notranslate"><span class="pre">c[0]</span></code> and <code class="docutils literal notranslate"><span class="pre">c[1]</span></code> are reasonably Gaussian, with
 a strong negative correlation, as expected. The other parameters are somewhat
 skewed, but show only weak correlations. The contour
@@ -412,7 +415,7 @@ example, the intercept would be 0.35(17).</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="index.html">Table of Contents</a></h3>
@@ -457,7 +460,7 @@ example, the intercept would be 0.35(17).</p>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -478,7 +481,7 @@ example, the intercept would be 0.35(17).</p>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2013-2023, G. P. Lepage.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.3.7.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
     </div>
   </body>
 </html>

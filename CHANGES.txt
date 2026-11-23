@@ -1,9 +1,12 @@
-Version ???
-====================
+Version 6.4.2 2026-11-23
+========================
+- Tiny change in Integrator._random_batch so it works with 
+  more current cython (3.3): explicit declaration of ``answer``.
+
 - Documentation tweaks.
 
-Version 6.4 2026-01-27
-=======================
+Version 6.4 and 6.4.1 2026-01-27
+================================
 - New function vegas.restratify(integ, f) creates a copy 
   of integrator integ but with a new y-space stratification 
   that is adapted to integrand f(x). This is especially 

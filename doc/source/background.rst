@@ -351,7 +351,7 @@ As discussed in the previous section, |vegas| by default distributes
 strata more or less evenly across different dimensions, with |Ms| 
 or |Msplus| strata 
 along each direction. Some integrals, however, are much more challenging 
-is certain directions than in others. In such cases one might want 
+in certain directions than in others. In such cases one might want 
 to concentrate strata in the difficult directions. Often, however, 
 it is hard to decide which are the difficult directions. 
 
