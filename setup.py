@@ -1,9 +1,8 @@
 from setuptools import setup, Extension
 from Cython.Build import cythonize
-import numpy
 
 ext_args = dict(
-    include_dirs=[numpy.get_include()],  # not needed anymore
+    include_dirs=[],     
     library_dirs=[],
     runtime_library_dirs=[],
     extra_link_args=[]
