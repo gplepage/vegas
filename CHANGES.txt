@@ -1,9 +1,9 @@
-Version 6.4.2 2026-11-23
+Version 6.4.2 2026-12-28
 ========================
 - Tiny change in Integrator._random_batch so it works with 
   more current cython (3.3): explicit declaration of ``answer``.
 
-- Documentation tweaks.
+- Documentation and build tweaks.
 
 Version 6.4 and 6.4.1 2026-01-27
 ================================
